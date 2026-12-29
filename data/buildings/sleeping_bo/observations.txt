@@ -1,0 +1,18 @@
+Review note for the final report (existing files were not changed):
+
+src/modelPrior.py BuildingPrior can return a replacement source point that lies
+inside a different building rectangle. The loop sets needs_check=False after
+one pass, so it does not recheck the replacement. With seed 6 and 10,000 prior
+draws, a read-only check counted points inside buildings: building 8: 25;
+building 17: 49; building 22: 610; building 27: 68; building 28: 576.
+The saved grids and the new BO runs use the same existing BuildingPrior, so
+their direct numerical comparison remains consistent, but the physical prior
+may not match the intended domain.
+
+Buildings 6 and 7 have layout files but no diff_net_buildings model files.
+The user approved skipping them.
+
+src/bo.py get_valid_next_point can return an already evaluated point. In a
+read-only trial using run_bayesian_optimization_2d for building 18, it proposed
+the same point near (0.5, 0.414) for at least 16 consecutive iterations. The
+trial was stopped. The new sleeping_symmetry_bo.py excludes prior candidates.

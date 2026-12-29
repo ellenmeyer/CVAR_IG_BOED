@@ -1,0 +1,14 @@
+{
+  "expected": 420,
+  "complete": 420,
+  "missing": [],
+  "incomplete": [],
+  "invalid": [],
+  "skipped_missing_models": [
+    6,
+    7
+  ],
+  "one_sensor_grid_cases": 140,
+  "one_sensor_below_grid_tolerance": 0,
+  "worst_grid_gap": 0.017735422944883616
+}

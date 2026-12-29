@@ -1,0 +1,24 @@
+{
+  "cases": 280,
+  "improved": 272,
+  "best_in_final_10": 80,
+  "best_in_final_20": 143,
+  "median_relative_gain": 0.011847706679558949,
+  "maximum_relative_gain": 0.12687283552661974,
+  "by_sensors": {
+    "2": {
+      "cases": 140,
+      "improved": 135,
+      "best_in_final_10": 40,
+      "best_in_final_20": 72,
+      "median_relative_gain": 0.01213408672257945
+    },
+    "3": {
+      "cases": 140,
+      "improved": 137,
+      "best_in_final_10": 40,
+      "best_in_final_20": 71,
+      "median_relative_gain": 0.011305977389280897
+    }
+  }
+}

@@ -1,0 +1,63 @@
+REUSE UTILITY COMPARISON REPORT
+===============================
+
+Setup
+-----
+Linear Gaussian model, d=3, prior variance=2, noise variances=0.5 and
+0.0001, N=M=L in {500, 1000, 5000, 10000}. One utility set per case,
+seed=12345 for every case and every method, batch size=256, subtract=0.
+Each method has exactly N outer utilities. Means and variances summarize
+utility values within that one set; they are not variances across trials.
+
+Generation scripts
+------------------
+scripts/bias_variance/reuse_utility_comparison.py
+scripts/bias_variance/reuse_utility_comparison_stable.py
+
+Raw data
+--------
+Eight reuse_utilities_raw_*.npz files in
+data/new_bias_variance/reuse_utility_comparison/.
+All four original oed3.py outputs are saved, including non-finite values.
+The no-reuse ratio produced no non-finite values at noise=0.5. At
+noise=0.0001, non-finite counts were 9, 3, 2, and 4 for N=500, 1000,
+5000, and 10000, respectively. Its raw mean and variance are undefined
+for those four cases.
+
+Stable data
+-----------
+Eight reuse_utilities_stable_*.npz files in the same directory.
+The no-reuse ratio was reformulated in log space using the same outer and
+inner seeds as oed3.py. Values too large for float64 are saved by sign,
+log absolute value, and a decimal scientific-notation string. There were
+9, 3, 2, and 4 such values at noise=0.0001, in N order as above.
+Where both calculations return finite values, the maximum relative
+difference is at most 1.6e-13 across cases. No source file was edited.
+
+Figures
+-------
+plotting/new_bias_variance/plot_reuse_utility_comparison.py
+plots/new_bias_variance/reuse_utility_comparison/raw/
+  raw_utility_histograms_central.pdf and .png
+  raw_utility_means_vs_N.pdf and .png
+  raw_utility_variances_vs_N.pdf and .png
+
+plotting/new_bias_variance/plot_reuse_utility_comparison_stable.py
+plots/new_bias_variance/reuse_utility_comparison/stable/
+  stable_utility_histograms_central.pdf and .png
+  stable_utility_histograms_full_range.pdf and .png
+  stable_utility_means_vs_N.pdf and .png
+  stable_utility_variances_vs_N.pdf and .png
+
+The central histograms use a common display range based on the 0.1% and
+99.9% quantiles of the full-reuse, some-reuse, and analytical utilities.
+The stable full-range histogram shows every value with a signed-log
+horizontal transform. The stable moments are plotted as log10 values to
+show the extreme no-reuse tail without dropping it.
+
+Assumption and interpretation
+-----------------------------
+One seeded utility set per case was used. The no-reuse ratio has extreme
+sample values, especially at noise=0.0001; its sample mean and variance
+are dominated by those values. The stable calculation recovers their
+magnitudes but does not remove this heavy-tail behavior.
