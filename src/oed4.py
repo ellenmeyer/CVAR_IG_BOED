@@ -115,7 +115,49 @@ class Experiment():
 
         return util
     
+    def utils_batched_for_util(self, N, d,batch_size = 128):
+        # generate samples from the prior
+        theta = self.prior(N, self.seeds[0])
+        G = self.eval_model(theta, d)
+        y_dim = np.size(G, axis = 1)
+        
+        #generate noise samples
+        noise_rng = np.random.default_rng(self.seeds[1])
+        epsilon = noise_rng.normal(0,self.std_noise,size = (N, y_dim))
+        #print("Epsilon",epsilon)
+        
+        Y = G + epsilon
+        # generate samples from the prior 
+        log_const = 0.5 * y_dim * np.log(2 * np.pi * self.var_noise)
+        
+        util = np.empty(N)
+        
+        #evaluate evidence
+        for start in range(0, N, batch_size):
+            stop = min(start + batch_size, N)
 
+            Y_batch = Y[start:stop]            # shape (B, y_dim)
+
+            # pairwise differences: (B, N, y_dim)
+            diff = Y_batch[:, None, :] - G[None, :, :]
+
+            # squared distances: (B, N)
+            sqdist = np.sum(diff**2, axis=2)
+            
+            del diff
+
+            # log p(y_i | theta_j, d)
+            loglikes = -0.5 * sqdist / self.var_noise - log_const
+
+            logsum = logsumexp(loglikes, axis=1)
+            log_evidence = logsum - np.log(N)
+            weights = np.exp(loglikes - logsum[:,None])
+            term1 = np.sum(weights * loglikes, axis=1)
+
+            # utility
+            util[start:stop] = term1-log_evidence
+            
+        return theta, Y, util
     
     def utils_2N_batched(self, N, d,batch_size = 128):
             # generate samples from the prior for outer loop
