@@ -35,6 +35,7 @@ def BuildingPrior(building_num):
         for i, xy in enumerate(loc):
             needs_check = True
             while needs_check:
+                needs_check = False
                 for b in buildings:
                     if((xy[0]>= b[0]) and (xy[0] <= b[2]) and (xy[1]>= b[1]) and (xy[1] <= b[3])):
                         loc[i, 0] = prior_rng.uniform(0,1)
@@ -43,10 +44,10 @@ def BuildingPrior(building_num):
                         #loc[i, 0] = a
                         #loc[i, 1] = a
                         xy = loc[i,:]
-                        break
-                needs_check = False   
+                        needs_check = True
         return loc 
     return prior
+        
 
 
 #-------------------------------------------------------------------------------------------------------------------------
